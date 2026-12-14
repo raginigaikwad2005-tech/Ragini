@@ -1,0 +1,5 @@
+# Static HTML portfolio: no framework, no dependencies, no build step.
+# The site's files live in Portfolio-main/, so that folder is published as-is.
+[build]
+  publish = "Portfolio-main"
+  command = ""
