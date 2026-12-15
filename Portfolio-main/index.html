@@ -588,14 +588,15 @@
                 View my Work
               </a>
 
-              <button
-                id="downloadCvBtn"
-                type="button"
-                style="background: transparent; border: 1px solid #2e2e2e;"
-                class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full hover:border-[#ea580c]/70 text-white text-sm font-medium transition-all duration-200"
-              >
-                Download CV
-              </button>
+<a
+  id="downloadCvBtn"
+  href="./Ragini Resume.pdf"
+  download="Ragini_Gaikwad_Resume.pdf"
+  style="background: transparent; border: 1px solid #2e2e2e;"
+  class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full hover:border-[#ea580c]/70 text-white text-sm font-medium transition-all duration-200"
+>
+  Download CV
+</a>
             </div>
           </div>
 
@@ -1582,46 +1583,21 @@
 
       rings.forEach((ring) => ringObserver.observe(ring));
 
-      // 5. Download CV Button Action
+      // 5. Download CV Button Action (Downloads real ./Ragini Resume.pdf)
       const downloadCvBtn = document.getElementById('downloadCvBtn');
       if (downloadCvBtn) {
-        downloadCvBtn.addEventListener('click', () => {
-          const cvSummary = [
-            'RAGINI GAIKWAD — Product & UI/UX Designer',
-            'Email: raginigaikwad313@gmail.com | Phone: +91 9689517715',
-            '----------------------------------------------------------',
-            'SUMMARY:',
-            'Passionate UI/UX and Product Designer creating intuitive and engaging digital experiences.',
-            '',
-            'TOOLS & EXPERTISE:',
-            '• UXD (95%) | Figma (97%) | Adobe Illustrator (75%)',
-            '• Blender (50%) | Interactive Design (91%) | Web Design (95%)',
-            '',
-            'SERVICES:',
-            '• UI/UX & Product Design',
-            '• Web Design & Landing Pages',
-            '• Prototyping & Design Systems',
-            '• 3D Modeling & Visuals',
-            '',
-            'FEATURED WORK:',
-            '• Planora - Event Booking & Artist Collaboration Platform',
-            '• Nexora - Lead Management & Workflow Platform',
-            '• WAMA - Smart Waste Management Platform',
-            '• Urbanfix - Appliance Repair Website Redesign',
-            '• Advicore - Mobile Consultation & Advisory App',
-          ].join('\n');
-
-          const blob = new Blob([cvSummary], { type: 'text/plain;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'Ragini Resume.pdf';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-
-          showToast('Downloading Ragini Gaikwad CV...');
+        downloadCvBtn.addEventListener('click', (e) => {
+          // If it's still a <button>, trigger download of the real PDF file
+          if (downloadCvBtn.tagName === 'BUTTON') {
+            e.preventDefault();
+            const a = document.createElement('a');
+            a.href = './Ragini Resume.pdf';
+            a.download = 'Ragini_Gaikwad_Resume.pdf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+          }
+          showToast('Downloading Ragini Gaikwad Resume (PDF)...');
         });
       }
 
