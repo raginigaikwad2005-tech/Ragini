@@ -231,27 +231,41 @@
       }
     }
 
-    /* Tablet & Mobile Carousel Breakpoint (<= 900px) */
+/* Tablet & Mobile Carousel Breakpoint (<= 900px) */
     @media (max-width: 900px) {
       .works-stage {
-        height: 390px;
+        height: auto;
+        min-height: 360px;
+        padding: 12px 0 24px;
+        overflow: hidden;
       }
 
+      /* Hide side cards completely so NOTHING overlaps on mobile */
       .works-stage .project-card {
-        width: 68%;
+        position: relative;
+        width: 100%;
         max-width: 340px;
+        margin: 0 auto;
+        transform: none !important;
+        opacity: 1 !important;
+        display: none;
+        pointer-events: auto;
       }
 
-      .works-stage .project-card[data-pos="-1"] {
-        transform: translateX(-82%) scale(0.84);
-        opacity: 0.45;
+      /* Show ONLY the active centered card */
+      .works-stage .project-card[data-pos="0"] {
+        display: flex;
+        z-index: 20;
       }
 
-      .works-stage .project-card[data-pos="1"] {
-        transform: translateX(82%) scale(0.84);
-        opacity: 0.45;
+      .works-stage .project-card h3 {
+        text-align: center;
+        font-size: 0.98rem;
+        line-height: 1.4;
+        padding: 0 0.5rem;
       }
     }
+    
 /* Centered Card Border, Glow & Title Color per Project */
 .project-card.is-center[data-project="0"] > div:first-child {
   border-color: rgba(244, 63, 94, 0.75) !important;
@@ -590,7 +604,7 @@
 
 <a
   id="downloadCvBtn"
-  href="./Ragini Resume.pdf"
+  href="Ragini Resume.pdf"
   download="Ragini_Gaikwad_Resume.pdf"
   style="background: transparent; border: 1px solid #2e2e2e;"
   class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full hover:border-[#ea580c]/70 text-white text-sm font-medium transition-all duration-200"
@@ -1596,7 +1610,7 @@
           if (downloadCvBtn.tagName === 'BUTTON') {
             e.preventDefault();
             const a = document.createElement('a');
-            a.href = './Ragini Resume.pdf';
+            a.href = 'Ragini Resume.pdf';
             a.download = 'Ragini_Gaikwad_Resume.pdf';
             document.body.appendChild(a);
             a.click();
